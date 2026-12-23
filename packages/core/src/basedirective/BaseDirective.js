@@ -204,9 +204,12 @@ const BaseDirective = {
             const instance = el._$instances[name];
             const watchers = instance?.watch;
 
-            const handleWatchConfig = ({ newValue, oldValue }) => watchers?.['config']?.call(instance, newValue, oldValue);
+            // the service is shared by all apps on the page
+            const isOwnConfig = (config) => !config || config === instance?.$primevueConfig;
 
-            const handleWatchConfigRipple = ({ newValue, oldValue }) => watchers?.['config.ripple']?.call(instance, newValue, oldValue);
+            const handleWatchConfig = ({ newValue, oldValue, config }) => isOwnConfig(config) && watchers?.['config']?.call(instance, newValue, oldValue);
+
+            const handleWatchConfigRipple = ({ newValue, oldValue, config }) => isOwnConfig(config) && watchers?.['config.ripple']?.call(instance, newValue, oldValue);
 
             instance.$watchersCallback = { config: handleWatchConfig, 'config.ripple': handleWatchConfigRipple };
 

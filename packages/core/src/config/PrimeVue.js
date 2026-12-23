@@ -268,7 +268,7 @@ export function setupConfig(app, PrimeVue) {
     const stopConfigWatcher = watch(
         PrimeVue.config,
         (newValue, oldValue) => {
-            PrimeVueService.emit('config:change', { newValue, oldValue });
+            PrimeVueService.emit('config:change', { newValue, oldValue, config: PrimeVue.config });
         },
         { immediate: true, deep: true }
     );
@@ -276,7 +276,7 @@ export function setupConfig(app, PrimeVue) {
     const stopRippleWatcher = watch(
         () => PrimeVue.config.ripple,
         (newValue, oldValue) => {
-            PrimeVueService.emit('config:ripple:change', { newValue, oldValue });
+            PrimeVueService.emit('config:ripple:change', { newValue, oldValue, config: PrimeVue.config });
         },
         { immediate: true, deep: true }
     );

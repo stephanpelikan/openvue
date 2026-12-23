@@ -75,6 +75,11 @@ export declare function containsNode(container: Node | null | undefined, node: N
 export declare function isEventInside(event: Event, container: Node | null | undefined): boolean;
 
 /**
+ * Returns an event bus for the app in the given shadow root, that also receives the events of the shared bus.
+ */
+export declare function getScopedEventBus<T extends { on: any; off: any; emit: any }>(bus: T, root?: ShadowRoot): Pick<T, 'on' | 'off' | 'emit'>;
+
+/**
  * @deprecated since v4.3.0. Use `uuid` from @openuxkit/utils instead.
  * @param {string} prefix
  * @return {string}

@@ -1,9 +1,11 @@
+import { getScopedEventBus } from '@openvue/core/utils';
 import DynamicDialogEventBus from 'openvue/dynamicdialogeventbus';
 import { PrimeVueDialogSymbol } from 'openvue/usedialog';
 import { markRaw } from 'vue';
 
 export default {
     install: (app) => {
+        const getBus = () => getScopedEventBus(DynamicDialogEventBus, app.config.globalProperties.$primevue?.root);
         const DialogService = {
             open: (content, options) => {
                 const instance = {
@@ -11,11 +13,11 @@ export default {
                     options: options || {},
                     data: options && options.data,
                     close: (params) => {
-                        DynamicDialogEventBus.emit('close', { instance, params });
+                        getBus().emit('close', { instance, params });
                     }
                 };
 
-                DynamicDialogEventBus.emit('open', { instance });
+                getBus().emit('open', { instance });
 
                 return instance;
             }

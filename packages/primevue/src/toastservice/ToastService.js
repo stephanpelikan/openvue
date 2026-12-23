@@ -1,3 +1,4 @@
+import { getScopedEventBus } from '@openvue/core/utils';
 import ToastEventBus from 'openvue/toasteventbus';
 import { PrimeVueToastSymbol } from 'openvue/usetoast';
 
@@ -5,24 +6,25 @@ var messageIdx = 0;
 
 export default {
     install: (app) => {
+        const getBus = () => getScopedEventBus(ToastEventBus, app.config.globalProperties.$primevue?.root);
         const ToastService = {
             add: (message) => {
                 if (message.id == null) {
                     message.id = messageIdx++;
                 }
 
-                ToastEventBus.emit('add', message);
+                getBus().emit('add', message);
 
                 return message.id;
             },
             remove: (message) => {
-                ToastEventBus.emit('remove', message);
+                getBus().emit('remove', message);
             },
             removeGroup: (group) => {
-                ToastEventBus.emit('remove-group', group);
+                getBus().emit('remove-group', group);
             },
             removeAllGroups: () => {
-                ToastEventBus.emit('remove-all-groups');
+                getBus().emit('remove-all-groups');
             }
         };
 

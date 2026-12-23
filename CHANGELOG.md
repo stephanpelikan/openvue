@@ -33,6 +33,8 @@ All packages in this repository are released together under a single version.
 - Overlays no longer close right after opening, or before a click inside them takes effect, when the app is mounted in a shadow root, for example through `defineCustomElement`. This affected `Popover`, `ConfirmPopup`, `Menu` and others. ([#284](https://github.com/openvi-foundation/openvue/issues/284))
 - Overlays that attach to `body` by default, the `Tooltip` directive, the full screen mask of `BlockUI` and the drag image of `Tree` now go into the shadow root the component is in. Before, they left the shadow root and lost its styles. Pass an element as `appendTo` to keep them in the document. ([#317](https://github.com/openvi-foundation/openvue/issues/317))
 - Styles go into the shadow root when the app is mounted in one, instead of the document head where they have no effect on it. This includes theme variables, `dt` tokens and the `breakpoints` styles of components. Several custom elements on one page each get their styles, and all apps on a page now follow a later theme change. Before, only the last installed app did. A `darkModeSelector` that matches a class on `<html>` does not reach into a shadow root, set the class on the host and use `:host(.my-dark){[CSS]}`, or keep the default `system`. ([#114](https://github.com/openvi-foundation/openvue/issues/114))
+- `useToast`, `useConfirm` and `useDialog` of an app in a shadow root only reach the `Toast`, `ConfirmDialog`, `ConfirmPopup` and `DynamicDialog` of the same app. Before, a toast showed up in every custom element on the page. Events emitted on `ToastEventBus` directly still reach all of them.
+- Changing `ripple` in one app no longer changes it in other apps on the page.
 
 ## [1.2.0] - 2026-11-24
 

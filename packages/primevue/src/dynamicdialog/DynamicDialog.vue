@@ -14,6 +14,7 @@
 
 <script>
 import { uuid } from '@openuxkit/utils';
+import { getScopedEventBus } from '@openvue/core/utils';
 import Dialog from 'openvue/dialog';
 import DynamicDialogEventBus from 'openvue/dynamicdialogeventbus';
 import BaseDynamicDialog from './BaseDynamicDialog.vue';
@@ -51,12 +52,12 @@ export default {
             }
         };
 
-        DynamicDialogEventBus.on('open', this.openListener);
-        DynamicDialogEventBus.on('close', this.closeListener);
+        getScopedEventBus(DynamicDialogEventBus, this.$primevue?.root).on('open', this.openListener);
+        getScopedEventBus(DynamicDialogEventBus, this.$primevue?.root).on('close', this.closeListener);
     },
     beforeUnmount() {
-        DynamicDialogEventBus.off('open', this.openListener);
-        DynamicDialogEventBus.off('close', this.closeListener);
+        getScopedEventBus(DynamicDialogEventBus, this.$primevue?.root).off('open', this.openListener);
+        getScopedEventBus(DynamicDialogEventBus, this.$primevue?.root).off('close', this.closeListener);
     },
     methods: {
         onDialogHide(instance) {

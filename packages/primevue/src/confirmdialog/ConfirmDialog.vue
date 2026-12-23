@@ -57,6 +57,7 @@
 </template>
 
 <script>
+import { getScopedEventBus } from '@openvue/core/utils';
 import Button from 'openvue/button';
 import ConfirmationEventBus from 'openvue/confirmationeventbus';
 import Dialog from 'openvue/dialog';
@@ -95,12 +96,12 @@ export default {
             this.confirmation = null;
         };
 
-        ConfirmationEventBus.on('confirm', this.confirmListener);
-        ConfirmationEventBus.on('close', this.closeListener);
+        getScopedEventBus(ConfirmationEventBus, this.$primevue?.root).on('confirm', this.confirmListener);
+        getScopedEventBus(ConfirmationEventBus, this.$primevue?.root).on('close', this.closeListener);
     },
     beforeUnmount() {
-        ConfirmationEventBus.off('confirm', this.confirmListener);
-        ConfirmationEventBus.off('close', this.closeListener);
+        getScopedEventBus(ConfirmationEventBus, this.$primevue?.root).off('confirm', this.confirmListener);
+        getScopedEventBus(ConfirmationEventBus, this.$primevue?.root).off('close', this.closeListener);
     },
     methods: {
         accept() {

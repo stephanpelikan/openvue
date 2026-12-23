@@ -61,7 +61,7 @@
 import { $dt } from '@openuxkit/styled';
 import { addClass, focus, getOffset, isTouchDevice } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry, absolutePosition, getActiveElement, isEventInside } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, absolutePosition, getActiveElement, getScopedEventBus, isEventInside } from '@openvue/core/utils';
 import Button from 'openvue/button';
 import ConfirmationEventBus from 'openvue/confirmationeventbus';
 import FocusTrap from 'openvue/focustrap';
@@ -112,12 +112,12 @@ export default {
             this.confirmation = null;
         };
 
-        ConfirmationEventBus.on('confirm', this.confirmListener);
-        ConfirmationEventBus.on('close', this.closeListener);
+        getScopedEventBus(ConfirmationEventBus, this.$primevue?.root).on('confirm', this.confirmListener);
+        getScopedEventBus(ConfirmationEventBus, this.$primevue?.root).on('close', this.closeListener);
     },
     beforeUnmount() {
-        ConfirmationEventBus.off('confirm', this.confirmListener);
-        ConfirmationEventBus.off('close', this.closeListener);
+        getScopedEventBus(ConfirmationEventBus, this.$primevue?.root).off('confirm', this.confirmListener);
+        getScopedEventBus(ConfirmationEventBus, this.$primevue?.root).off('close', this.closeListener);
 
         this.unbindOutsideClickListener();
 
@@ -299,7 +299,7 @@ export default {
         },
         onOverlayKeydown(event) {
             if (event.code === 'Escape') {
-                ConfirmationEventBus.emit('close', this.closeListener);
+                getScopedEventBus(ConfirmationEventBus, this.$primevue?.root).emit('close', this.closeListener);
                 focus(this.target);
             }
         }

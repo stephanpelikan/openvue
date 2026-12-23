@@ -30,6 +30,7 @@ import { cn } from '@openuxkit/utils';
 import { setAttribute } from '@openuxkit/utils/dom';
 import { isEmpty } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
+import { getScopedEventBus } from '@openvue/core/utils';
 import Portal from 'openvue/portal';
 import ToastEventBus from 'openvue/toasteventbus';
 import BaseToast from './BaseToast.vue';
@@ -49,10 +50,10 @@ export default {
     },
     styleElement: null,
     mounted() {
-        ToastEventBus.on('add', this.onAdd);
-        ToastEventBus.on('remove', this.onRemove);
-        ToastEventBus.on('remove-group', this.onRemoveGroup);
-        ToastEventBus.on('remove-all-groups', this.onRemoveAllGroups);
+        getScopedEventBus(ToastEventBus, this.$primevue?.root).on('add', this.onAdd);
+        getScopedEventBus(ToastEventBus, this.$primevue?.root).on('remove', this.onRemove);
+        getScopedEventBus(ToastEventBus, this.$primevue?.root).on('remove-group', this.onRemoveGroup);
+        getScopedEventBus(ToastEventBus, this.$primevue?.root).on('remove-all-groups', this.onRemoveAllGroups);
 
         if (this.breakpoints) {
             this.createStyle();
@@ -65,10 +66,10 @@ export default {
             ZIndex.clear(this.$refs.container);
         }
 
-        ToastEventBus.off('add', this.onAdd);
-        ToastEventBus.off('remove', this.onRemove);
-        ToastEventBus.off('remove-group', this.onRemoveGroup);
-        ToastEventBus.off('remove-all-groups', this.onRemoveAllGroups);
+        getScopedEventBus(ToastEventBus, this.$primevue?.root).off('add', this.onAdd);
+        getScopedEventBus(ToastEventBus, this.$primevue?.root).off('remove', this.onRemove);
+        getScopedEventBus(ToastEventBus, this.$primevue?.root).off('remove-group', this.onRemoveGroup);
+        getScopedEventBus(ToastEventBus, this.$primevue?.root).off('remove-all-groups', this.onRemoveAllGroups);
     },
     methods: {
         add(message) {
