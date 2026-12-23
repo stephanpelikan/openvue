@@ -59,9 +59,9 @@
 
 <script>
 import { $dt } from '@openuxkit/styled';
-import { absolutePosition, addClass, focus, getOffset, isTouchDevice } from '@openuxkit/utils/dom';
+import { addClass, focus, getOffset, isTouchDevice } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry, getActiveElement, isEventInside } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, absolutePosition, getActiveElement, isEventInside } from '@openvue/core/utils';
 import Button from 'openvue/button';
 import ConfirmationEventBus from 'openvue/confirmationeventbus';
 import FocusTrap from 'openvue/focustrap';

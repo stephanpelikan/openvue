@@ -225,11 +225,11 @@
 
 <script>
 import { cn } from '@openuxkit/utils';
-import { absolutePosition, addStyle, findSingle, focus, getFirstFocusableElement, getFocusableElements, getLastFocusableElement, getOuterWidth, isTouchDevice, relativePosition } from '@openuxkit/utils/dom';
+import { addStyle, findSingle, focus, getFirstFocusableElement, getFocusableElements, getLastFocusableElement, getOuterWidth, isTouchDevice, relativePosition } from '@openuxkit/utils/dom';
 import { equals, findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, resolveFieldData } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
 import { FilterService } from '@openvue/core/api';
-import { ConnectedOverlayScrollHandler, OverlayRegistry, isEventInside } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, absolutePosition, isEventInside } from '@openvue/core/utils';
 import CheckIcon from '@openvue/icons/check';
 import ChevronDownIcon from '@openvue/icons/chevrondown';
 import SearchIcon from '@openvue/icons/search';

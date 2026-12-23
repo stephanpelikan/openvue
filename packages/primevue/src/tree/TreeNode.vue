@@ -102,6 +102,7 @@
 <script>
 import { find, findSingle, getAttribute, getOuterHeight, getOuterWidth } from '@openuxkit/utils';
 import BaseComponent from '@openvue/core/basecomponent';
+import { getShadowRoot } from '@openvue/core/utils';
 import CheckIcon from '@openvue/icons/check';
 import ChevronDownIcon from '@openvue/icons/chevrondown';
 import ChevronRightIcon from '@openvue/icons/chevronright';
@@ -503,10 +504,10 @@ export default {
                 dragEl.setAttribute('data-pc-section', 'drag-image');
                 toggler.style.visibility = 'hidden';
                 checkbox?.remove();
-                document.body.appendChild(dragEl);
+                (getShadowRoot(target) || document.body).appendChild(dragEl);
                 event.dataTransfer.setDragImage(dragEl, 0, 0);
 
-                setTimeout(() => document.body.removeChild(dragEl), 0);
+                setTimeout(() => dragEl.remove(), 0);
 
                 this.$pcTree.dragDropService.startDrag({
                     node: this.node,

@@ -7,7 +7,7 @@
 <script>
 import { addClass, createElement, hasCSSAnimation, remove } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { getActiveElement } from '@openvue/core/utils';
+import { getActiveElement, getShadowRoot } from '@openvue/core/utils';
 import { blockBodyScroll, unblockBodyScroll } from 'openvue/utils';
 import BaseBlockUI from './BaseBlockUI.vue';
 
@@ -70,7 +70,7 @@ export default {
                     'p-bind': this.ptm('mask')
                 });
 
-                document.body.appendChild(this.mask);
+                (getShadowRoot(this.$el) || document.body).appendChild(this.mask);
                 blockBodyScroll();
                 getActiveElement(this.$el)?.blur();
             } else {

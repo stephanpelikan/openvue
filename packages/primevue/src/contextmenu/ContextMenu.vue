@@ -38,7 +38,7 @@
 import { addStyle, findSingle, focus, getHiddenElementOuterHeight, getHiddenElementOuterWidth, getViewport, isTouchDevice } from '@openuxkit/utils/dom';
 import { findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { SafeTriangle, isEventInside } from '@openvue/core/utils';
+import { SafeTriangle, adjustToContainingBlock, isEventInside } from '@openvue/core/utils';
 import Portal from 'openvue/portal';
 import BaseContextMenu from './BaseContextMenu.vue';
 import ContextMenuSub from './ContextMenuSub.vue';
@@ -438,6 +438,7 @@ export default {
 
             this.container.style.left = left + 'px';
             this.container.style.top = top + 'px';
+            adjustToContainingBlock(this.container);
         },
         bindOutsideClickListener() {
             if (!this.outsideClickListener) {

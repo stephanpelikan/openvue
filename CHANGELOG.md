@@ -31,6 +31,7 @@ All packages in this repository are released together under a single version.
 - `DataTable` with a `selectionMode="multiple"` column stays fast with many selected rows. If selected rows are copies, such as rows loaded again from a server, set `dataKey` to get the speedup. With `dataKey`, row checkboxes also update when you change a `ref` or `reactive` selection array in place. ([#729](https://github.com/openvi-foundation/openvue/issues/729))
 - Showcase: dark mode covers the whole page when `<html>` has other classes, such as ones a browser extension adds. Before, only the components turned dark. ([#756](https://github.com/openvi-foundation/openvue/pull/756))
 - Overlays no longer close right after opening, or before a click inside them takes effect, when the app is mounted in a shadow root, for example through `defineCustomElement`. This affected `Popover`, `ConfirmPopup`, `Menu` and others. ([#284](https://github.com/openvi-foundation/openvue/issues/284))
+- Overlays that attach to `body` by default, the `Tooltip` directive, the full screen mask of `BlockUI` and the drag image of `Tree` now go into the shadow root the component is in. Before, they left the shadow root and lost its styles. Pass an element as `appendTo` to keep them in the document. ([#317](https://github.com/openvi-foundation/openvue/issues/317))
 
 ## [1.2.0] - 2026-11-24
 

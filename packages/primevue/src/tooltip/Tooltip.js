@@ -2,7 +2,7 @@ import { addClass, createElement, fadeIn, findSingle, getAttribute, getOuterHeig
 import { isEmpty } from '@openuxkit/utils/object';
 import { uuid } from '@openuxkit/utils/uuid';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, adjustToContainingBlock, getShadowRoot } from '@openvue/core/utils';
 import BaseTooltip from './BaseTooltip';
 
 const Tooltip = BaseTooltip.extend('tooltip', {
@@ -274,7 +274,7 @@ const Tooltip = BaseTooltip.extend('tooltip', {
             }
         },
         getTooltipElement(el) {
-            return document.getElementById(el.$_ptooltipId);
+            return (el.$_ptooltipRoot || document).getElementById(el.$_ptooltipId);
         },
         getArrowElement(el) {
             let tooltipElement = this.getTooltipElement(el);
@@ -325,7 +325,9 @@ const Tooltip = BaseTooltip.extend('tooltip', {
                 tooltipText
             );
 
-            document.body.appendChild(container);
+            // kept because the element is already detached when its tooltip is removed on unmount
+            el.$_ptooltipRoot = getShadowRoot(el);
+            (el.$_ptooltipRoot || document.body).appendChild(container);
 
             el.$_ptooltipId = container.id;
             this.$el = container;
@@ -336,9 +338,9 @@ const Tooltip = BaseTooltip.extend('tooltip', {
             if (el) {
                 let tooltipElement = this.getTooltipElement(el);
 
-                if (tooltipElement && tooltipElement.parentElement) {
+                if (tooltipElement) {
                     ZIndex.clear(tooltipElement);
-                    document.body.removeChild(tooltipElement);
+                    tooltipElement.remove();
                 }
 
                 el.$_ptooltipId = null;
@@ -422,6 +424,7 @@ const Tooltip = BaseTooltip.extend('tooltip', {
 
             tooltipElement.style.left = left + 'px';
             tooltipElement.style.top = top + 'px';
+            adjustToContainingBlock(tooltipElement);
 
             arrowElement.style.top = '50%';
             arrowElement.style.right = null;
@@ -438,6 +441,7 @@ const Tooltip = BaseTooltip.extend('tooltip', {
 
             tooltipElement.style.left = left + 'px';
             tooltipElement.style.top = top + 'px';
+            adjustToContainingBlock(tooltipElement);
 
             arrowElement.style.top = '50%';
             arrowElement.style.right = '0';
@@ -463,6 +467,7 @@ const Tooltip = BaseTooltip.extend('tooltip', {
 
             tooltipElement.style.left = left + 'px';
             tooltipElement.style.top = top + 'px';
+            adjustToContainingBlock(tooltipElement);
 
             // The center of the target relative to the tooltip
             let elementRelativeCenter = hostOffset.left - this.getHostOffset(tooltipElement).left + elementWidth / 2;
@@ -492,6 +497,7 @@ const Tooltip = BaseTooltip.extend('tooltip', {
 
             tooltipElement.style.left = left + 'px';
             tooltipElement.style.top = top + 'px';
+            adjustToContainingBlock(tooltipElement);
 
             // The center of the target relative to the tooltip
             let elementRelativeCenter = hostOffset.left - this.getHostOffset(tooltipElement).left + elementWidth / 2;

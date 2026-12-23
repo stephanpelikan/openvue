@@ -570,10 +570,10 @@
 
 <script>
 import { cn } from '@openuxkit/utils';
-import { absolutePosition, addStyle, find, findSingle, getAttribute, getFocusableElements, getIndex, getOuterWidth, isTouchDevice, relativePosition, setAttribute } from '@openuxkit/utils/dom';
+import { addStyle, find, findSingle, getAttribute, getFocusableElements, getIndex, getOuterWidth, isTouchDevice, relativePosition, setAttribute } from '@openuxkit/utils/dom';
 import { isDate, isEmpty, isNotEmpty, localeComparator } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry, getActiveElement, isEventInside } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, absolutePosition, getActiveElement, isEventInside } from '@openvue/core/utils';
 import CalendarIcon from '@openvue/icons/calendar';
 import ChevronDownIcon from '@openvue/icons/chevrondown';
 import ChevronLeftIcon from '@openvue/icons/chevronleft';

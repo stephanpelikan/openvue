@@ -1,5 +1,6 @@
 import { addClass, createElement, hasClass, removeClass } from '@openuxkit/utils/dom';
 import { uuid } from '@openuxkit/utils/uuid';
+import { getShadowRoot } from '@openvue/core/utils';
 import BaseBadgeDirective from './BaseBadgeDirective';
 
 const BadgeDirective = BaseBadgeDirective.extend('badge', {
@@ -50,7 +51,7 @@ const BadgeDirective = BaseBadgeDirective.extend('badge', {
         el.setAttribute('data-p-overlay-badge', 'true');
 
         if (binding.oldValue !== binding.value) {
-            let badge = document.getElementById(el.$_pbadgeId);
+            let badge = (getShadowRoot(el) || document).getElementById(el.$_pbadgeId);
 
             if (typeof binding.value === 'object') el.$_badgeValue = binding.value.value;
             else el.$_badgeValue = binding.value;

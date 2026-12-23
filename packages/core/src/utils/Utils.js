@@ -2,6 +2,7 @@ export * from '@openuxkit/utils';
 export { default as ConnectedOverlayScrollHandler } from './ConnectedOverlayScrollHandler';
 export { default as HelperSet } from './HelperSet';
 export { default as OverlayRegistry } from './OverlayRegistry';
+export { absolutePosition, adjustToContainingBlock } from './Position';
 export { default as SafeTriangle } from './SafeTriangle';
 export { containsNode, getActiveElement, getEventTarget, getShadowRoot, isEventInside } from './ShadowRoot';
 export { default as UniqueComponentId } from './UniqueComponentId';

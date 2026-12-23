@@ -153,11 +153,11 @@
 </template>
 
 <script>
-import { absolutePosition, addStyle, focus, getAttribute, isTouchDevice } from '@openuxkit/utils/dom';
+import { addStyle, focus, getAttribute, isTouchDevice } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
 import { FilterOperator } from '@openvue/core/api';
 import BaseComponent from '@openvue/core/basecomponent';
-import { ConnectedOverlayScrollHandler, OverlayRegistry, containsNode, getEventTarget, getShadowRoot } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, absolutePosition, containsNode, getEventTarget, getShadowRoot } from '@openvue/core/utils';
 import FilterIcon from '@openvue/icons/filter';
 import FilterFillIcon from '@openvue/icons/filterfill';
 import FilterSlashIcon from '@openvue/icons/filterslash';

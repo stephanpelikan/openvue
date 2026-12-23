@@ -45,6 +45,11 @@ export declare class SafeTriangle {
 }
 
 /**
+ * Corrects the page coordinates set on an absolutely positioned element in a shadow root whose host is inside a positioned element.
+ */
+export declare function adjustToContainingBlock(element: HTMLElement): void;
+
+/**
  * Returns the shadow root the node is in, or undefined in the light DOM and for detached nodes.
  */
 export declare function getShadowRoot(node: Node | null | undefined): ShadowRoot | undefined;

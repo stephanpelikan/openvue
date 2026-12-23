@@ -15,9 +15,9 @@
 
 <script>
 import { $dt } from '@openuxkit/styled';
-import { absolutePosition, addClass, addStyle, focus, getOffset, isClient, isTouchDevice, setAttribute } from '@openuxkit/utils/dom';
+import { addClass, addStyle, focus, getOffset, isClient, isTouchDevice, setAttribute } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry, isEventInside } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, absolutePosition, isEventInside } from '@openvue/core/utils';
 import FocusTrap from 'openvue/focustrap';
 import OverlayEventBus from 'openvue/overlayeventbus';
 import Portal from 'openvue/portal';

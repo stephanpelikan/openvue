@@ -80,9 +80,9 @@
 
 <script>
 import { cn } from '@openuxkit/utils';
-import { absolutePosition, addStyle, getOuterWidth, isTouchDevice, relativePosition } from '@openuxkit/utils/dom';
+import { addStyle, getOuterWidth, isTouchDevice, relativePosition } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry, getActiveElement } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, absolutePosition, getActiveElement } from '@openvue/core/utils';
 import EyeIcon from '@openvue/icons/eye';
 import EyeSlashIcon from '@openvue/icons/eyeslash';
 import TimesIcon from '@openvue/icons/times';

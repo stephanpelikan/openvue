@@ -5,7 +5,7 @@ type PortalAppendToType = HintedString<'body' | 'self'> | undefined | HTMLElemen
 
 export interface PortalProps {
     /**
-     * A valid query selector or an HTMLElement to specify where the dialog gets attached. Special keywords are 'body' for document body and 'self' for the element itself.
+     * A valid query selector or an HTMLElement to specify where the dialog gets attached. Special keywords are 'body' for document body, or the shadow root the component is in, and 'self' for the element itself.
      * @see PortalAppendToType
      * Default value is 'body'.
      */

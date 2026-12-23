@@ -21,9 +21,9 @@
 </template>
 
 <script>
-import { absolutePosition, addClass, isTouchDevice, relativePosition, removeClass } from '@openuxkit/utils/dom';
+import { addClass, isTouchDevice, relativePosition, removeClass } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry, isEventInside } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, absolutePosition, isEventInside } from '@openvue/core/utils';
 import OverlayEventBus from 'openvue/overlayeventbus';
 import Portal from 'openvue/portal';
 import BaseColorPicker from './BaseColorPicker.vue';
