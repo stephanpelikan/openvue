@@ -96,7 +96,7 @@
 import { absolutePosition, addStyle, findSingle, focus, getOuterWidth, isTouchDevice, relativePosition } from '@openuxkit/utils/dom';
 import { equals, findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, isString, resolveFieldData } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, isEventInside } from '@openvue/core/utils';
 import AngleRightIcon from '@openvue/icons/angleright';
 import ChevronDownIcon from '@openvue/icons/chevrondown';
 import SpinnerIcon from '@openvue/icons/spinner';
@@ -576,7 +576,7 @@ export default {
         bindOutsideClickListener() {
             if (!this.outsideClickListener) {
                 this.outsideClickListener = (event) => {
-                    if (this.overlayVisible && this.overlay && !this.$el.contains(event.target) && !this.overlay.contains(event.target) && !OverlayRegistry.isInside(event, this.overlay) && !OverlayRegistry.hasNestedOverlay(this.overlay)) {
+                    if (this.overlayVisible && this.overlay && !isEventInside(event, this.$el) && !isEventInside(event, this.overlay) && !OverlayRegistry.isInside(event, this.overlay) && !OverlayRegistry.hasNestedOverlay(this.overlay)) {
                         this.hide();
                     }
                 };

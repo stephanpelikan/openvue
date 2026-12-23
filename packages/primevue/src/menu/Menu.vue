@@ -68,7 +68,7 @@
 import { cn } from '@openuxkit/utils';
 import { absolutePosition, addStyle, find, findSingle, focus, getOuterWidth, isTouchDevice } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, isEventInside } from '@openvue/core/utils';
 import OverlayEventBus from 'openvue/overlayeventbus';
 import Portal from 'openvue/portal';
 import BaseMenu from './BaseMenu.vue';
@@ -301,8 +301,8 @@ export default {
         bindOutsideClickListener() {
             if (!this.outsideClickListener) {
                 this.outsideClickListener = (event) => {
-                    const isOutsideContainer = this.container && !this.container.contains(event.target);
-                    const isOutsideTarget = !(this.target && (this.target === event.target || this.target.contains(event.target)));
+                    const isOutsideContainer = this.container && !isEventInside(event, this.container);
+                    const isOutsideTarget = !isEventInside(event, this.target);
 
                     if (this.overlayVisible && isOutsideContainer && isOutsideTarget) {
                         this.hide();

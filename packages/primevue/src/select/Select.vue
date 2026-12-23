@@ -212,7 +212,7 @@ import { absolutePosition, addStyle, findSingle, focus, getFirstFocusableElement
 import { equals, findLastIndex, isNotEmpty, isPrintableCharacter, resolveFieldData } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
 import { FilterService } from '@openvue/core/api';
-import { ConnectedOverlayScrollHandler, OverlayRegistry } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, getShadowRoot } from '@openvue/core/utils';
 import BlankIcon from '@openvue/icons/blank';
 import CheckIcon from '@openvue/icons/check';
 import ChevronDownIcon from '@openvue/icons/chevrondown';
@@ -835,7 +835,7 @@ export default {
         },
         bindLabelClickListener() {
             if (!this.editable && !this.labelClickListener) {
-                const label = document.querySelector(`label[for="${this.labelId}"]`);
+                const label = (getShadowRoot(this.$el) || document).querySelector(`label[for="${this.labelId}"]`);
 
                 if (label && isVisible(label)) {
                     this.labelClickListener = () => {
@@ -848,7 +848,7 @@ export default {
         },
         unbindLabelClickListener() {
             if (this.labelClickListener) {
-                const label = document.querySelector(`label[for="${this.labelId}"]`);
+                const label = (getShadowRoot(this.$el) || document).querySelector(`label[for="${this.labelId}"]`);
 
                 if (label && isVisible(label)) {
                     label.removeEventListener('click', this.labelClickListener);

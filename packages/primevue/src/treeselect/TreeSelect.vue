@@ -134,7 +134,7 @@
 import { absolutePosition, addStyle, find, findSingle, focus, getFirstFocusableElement, getFocusableElements, getLastFocusableElement, getOuterWidth, isTouchDevice, relativePosition } from '@openuxkit/utils/dom';
 import { isEmpty, isNotEmpty } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, isEventInside } from '@openvue/core/utils';
 import ChevronDownIcon from '@openvue/icons/chevrondown';
 import TimesIcon from '@openvue/icons/times';
 import Chip from 'openvue/chip';
@@ -437,7 +437,7 @@ export default {
             }
         },
         isOutsideClicked(event) {
-            return !(this.$el.isSameNode(event.target) || this.$el.contains(event.target) || (this.overlay && this.overlay.contains(event.target)));
+            return !isEventInside(event, this.$el) && !isEventInside(event, this.overlay);
         },
         overlayRef(el) {
             this.overlay = el;

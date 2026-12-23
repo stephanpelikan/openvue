@@ -13,6 +13,7 @@
 <script>
 import { addClass, focus } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
+import { getActiveElement } from '@openvue/core/utils';
 import FocusTrap from 'openvue/focustrap';
 import Portal from 'openvue/portal';
 import { blockBodyScroll, unblockBodyScroll } from 'openvue/utils';
@@ -55,7 +56,7 @@ export default {
             ZIndex.set('modal', el, this.baseZIndex || this.$primevue.config.zIndex.modal);
         },
         onEnter(el) {
-            this.target = document.activeElement;
+            this.target = getActiveElement(this.$el);
             this.mask.style.zIndex = String(parseInt(el.style.zIndex, 10) - 1);
             blockBodyScroll();
             this.focus();

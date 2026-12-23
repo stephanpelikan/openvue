@@ -45,6 +45,31 @@ export declare class SafeTriangle {
 }
 
 /**
+ * Returns the shadow root the node is in, or undefined in the light DOM and for detached nodes.
+ */
+export declare function getShadowRoot(node: Node | null | undefined): ShadowRoot | undefined;
+
+/**
+ * Returns the focused element of the tree the node is in, also inside a shadow root.
+ */
+export declare function getActiveElement(node: Node | null | undefined): Element | null;
+
+/**
+ * Returns the innermost target of the event, also inside a shadow root.
+ */
+export declare function getEventTarget(event: Event): EventTarget | null;
+
+/**
+ * Like `container.contains(node)`, but also true for a node in a shadow root that is attached inside the container.
+ */
+export declare function containsNode(container: Node | null | undefined, node: Node | null | undefined): boolean;
+
+/**
+ * Whether the event happened inside the container, no matter which shadow roots are between it and the listener.
+ */
+export declare function isEventInside(event: Event, container: Node | null | undefined): boolean;
+
+/**
  * @deprecated since v4.3.0. Use `uuid` from @openuxkit/utils instead.
  * @param {string} prefix
  * @return {string}

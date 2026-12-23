@@ -157,7 +157,7 @@ import { absolutePosition, addStyle, focus, getAttribute, isTouchDevice } from '
 import { ZIndex } from '@openuxkit/utils/zindex';
 import { FilterOperator } from '@openvue/core/api';
 import BaseComponent from '@openvue/core/basecomponent';
-import { ConnectedOverlayScrollHandler, OverlayRegistry } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, containsNode, getEventTarget, getShadowRoot } from '@openvue/core/utils';
 import FilterIcon from '@openvue/icons/filter';
 import FilterFillIcon from '@openvue/icons/filterfill';
 import FilterSlashIcon from '@openvue/icons/filterslash';
@@ -570,7 +570,7 @@ export default {
             this.overlay = el;
         },
         isOutsideClicked(target) {
-            return !this.isTargetClicked(target) && this.overlay && !(this.overlay.isSameNode(target) || this.overlay.contains(target) || this.isNestedOverlayClicked(target));
+            return !this.isTargetClicked(target) && this.overlay && !(containsNode(this.overlay, target) || this.isNestedOverlayClicked(target));
         },
         isNestedOverlayClicked(target) {
             let node = target;
@@ -580,18 +580,18 @@ export default {
 
                 if (attrSelectors.some((attrSelector) => this.overlay.querySelector(`[${attrSelector}]`))) return true;
 
-                node = node.parentElement;
+                node = node.parentElement || getShadowRoot(node)?.host;
             }
 
             return false;
         },
         isTargetClicked(target) {
-            return this.$refs.icon && (this.$refs.icon.$el.isSameNode(target) || this.$refs.icon.$el.contains(target));
+            return containsNode(this.$refs.icon?.$el, target);
         },
         bindOutsideClickListener() {
             if (!this.outsideClickListener) {
                 this.outsideClickListener = (event) => {
-                    if (this.overlayVisible && !this.selfClick && this.isOutsideClicked(event.target)) {
+                    if (this.overlayVisible && !this.selfClick && this.isOutsideClicked(getEventTarget(event))) {
                         this.overlayVisible = false;
                     }
 

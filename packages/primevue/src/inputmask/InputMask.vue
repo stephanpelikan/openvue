@@ -25,6 +25,7 @@
 
 <script>
 import { getUserAgent } from '@openuxkit/utils/dom';
+import { getActiveElement } from '@openvue/core/utils';
 import InputText from 'openvue/inputtext';
 import { mergeProps } from 'vue';
 import BaseInputMask from './BaseInputMask.vue';
@@ -83,7 +84,7 @@ export default {
 
             if (!this.$el.value || this.$el.value === this.defaultBuffer) {
                 requestAnimationFrame(() => {
-                    if (this.$el === document.activeElement) {
+                    if (this.$el === getActiveElement(this.$el)) {
                         this.caret(0, 0);
                     }
                 });
@@ -91,7 +92,7 @@ export default {
                 let pos = this.checkVal();
 
                 this.caretTimeoutId = setTimeout(() => {
-                    if (this.$el !== document.activeElement) {
+                    if (this.$el !== getActiveElement(this.$el)) {
                         return;
                     }
 
@@ -234,7 +235,7 @@ export default {
         caret(first, last) {
             let range, begin, end;
 
-            if (!this.$el.offsetParent || this.$el !== document.activeElement) {
+            if (!this.$el.offsetParent || this.$el !== getActiveElement(this.$el)) {
                 return;
             }
 

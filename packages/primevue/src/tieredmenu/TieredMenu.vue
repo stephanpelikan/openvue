@@ -45,7 +45,7 @@
 import { absolutePosition, addStyle, findSingle, focus, getOuterWidth, isTouchDevice } from '@openuxkit/utils/dom';
 import { findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry, SafeTriangle } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, SafeTriangle, isEventInside } from '@openvue/core/utils';
 import OverlayEventBus from 'openvue/overlayeventbus';
 import Portal from 'openvue/portal';
 import BaseTieredMenu from './BaseTieredMenu.vue';
@@ -479,8 +479,8 @@ export default {
         bindOutsideClickListener() {
             if (!this.outsideClickListener) {
                 this.outsideClickListener = (event) => {
-                    const isOutsideContainer = this.container && !this.container.contains(event.target);
-                    const isOutsideTarget = this.popup ? !(this.target && (this.target === event.target || this.target.contains(event.target))) : true;
+                    const isOutsideContainer = this.container && !isEventInside(event, this.container);
+                    const isOutsideTarget = this.popup ? !isEventInside(event, this.target) : true;
 
                     if (isOutsideContainer && isOutsideTarget) {
                         this.hide();

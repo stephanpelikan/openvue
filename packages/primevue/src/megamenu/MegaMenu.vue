@@ -62,7 +62,7 @@
 import { findSingle, focus, isTouchDevice } from '@openuxkit/utils/dom';
 import { findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { SafeTriangle } from '@openvue/core/utils';
+import { SafeTriangle, isEventInside } from '@openvue/core/utils';
 import BarsIcon from '@openvue/icons/bars';
 import BaseMegaMenu from './BaseMegaMenu.vue';
 import MegaMenuSub from './MegaMenuSub.vue';
@@ -471,8 +471,8 @@ export default {
         bindOutsideClickListener() {
             if (!this.outsideClickListener) {
                 this.outsideClickListener = (event) => {
-                    const isOutsideContainer = this.container && !this.container.contains(event.target);
-                    const isOutsideTarget = !(this.target && (this.target === event.target || this.target.contains(event.target)));
+                    const isOutsideContainer = this.container && !isEventInside(event, this.container);
+                    const isOutsideTarget = !isEventInside(event, this.target);
 
                     if (isOutsideContainer && isOutsideTarget) {
                         this.hide();

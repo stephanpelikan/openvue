@@ -136,7 +136,7 @@
 import { getAttribute, getFirstFocusableElement, getNextElementSibling, getOuterWidth, getPreviousElementSibling, invokeElementMethod } from '@openuxkit/utils/dom';
 import { resolveFieldData } from '@openuxkit/utils/object';
 import BaseComponent from '@openvue/core/basecomponent';
-import { getVNodeProp } from '@openvue/core/utils';
+import { getVNodeProp, isEventInside } from '@openvue/core/utils';
 import BarsIcon from '@openvue/icons/bars';
 import CheckIcon from '@openvue/icons/check';
 import ChevronDownIcon from '@openvue/icons/chevrondown';
@@ -313,7 +313,7 @@ export default {
         bindDocumentEditListener() {
             if (!this.documentEditListener) {
                 this.documentEditListener = (event) => {
-                    this.selfClick = this.$el && (this.$el.contains(event.target) || event.target.closest('[data-pc-section="overlay"]') || event.target.closest('[data-pc-section="panel"]'));
+                    this.selfClick = this.$el && (isEventInside(event, this.$el) || event.composedPath().some((node) => isAttributeEquals(node, 'data-pc-section', 'overlay') || isAttributeEquals(node, 'data-pc-section', 'panel')));
 
                     if (this.editCompleteTimeout) {
                         clearTimeout(this.editCompleteTimeout);

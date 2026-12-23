@@ -1,4 +1,5 @@
 import { addClass, getTargetElement, hasClass, isElement, removeClass } from '@openuxkit/utils/dom';
+import { isEventInside } from '@openvue/core/utils';
 import BaseStyleClass from './BaseStyleClass';
 
 const StyleClass = BaseStyleClass.extend('styleclass', {
@@ -226,7 +227,7 @@ const StyleClass = BaseStyleClass.extend('styleclass', {
             return target.offsetParent !== null;
         },
         isOutsideClick(event, target, el) {
-            return !el.isSameNode(event.target) && !el.contains(event.target) && !target.contains(event.target);
+            return !isEventInside(event, el) && !isEventInside(event, target);
         }
     }
 });

@@ -38,6 +38,7 @@
 import { cn } from '@openuxkit/utils';
 import { addClass, focus } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
+import { isEventInside } from '@openvue/core/utils';
 import TimesIcon from '@openvue/icons/times';
 import Button from 'openvue/button';
 import FocusTrap from 'openvue/focustrap';
@@ -219,7 +220,7 @@ export default {
             }
         },
         isOutsideClicked(event) {
-            return this.container && !this.container.contains(event.target);
+            return this.container && !isEventInside(event, this.container);
         }
     },
     computed: {

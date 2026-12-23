@@ -1,3 +1,5 @@
+import { containsNode, getEventTarget } from './ShadowRoot';
+
 /**
  * Keeps track of the open overlays (panels a component renders, usually attached to body) and the element of the
  * component that owns each one. A component uses it to tell whether a click landed inside its panel or inside the
@@ -11,8 +13,6 @@
 const overlays = new Map(); // overlay element -> owner node
 let press = null; // { event, nodes, overlays } of the last mousedown
 
-const getTarget = (event) => (event.composedPath ? event.composedPath()[0] : null) || event.target;
-
 // Walks from the node to the owner of the innermost overlay that contains it, then on from that owner.
 const resolve = (target) => {
     const nodes = [];
@@ -25,7 +25,7 @@ const resolve = (target) => {
         let innermost = null;
 
         overlays.forEach((_, overlay) => {
-            if (overlay.contains(node)) {
+            if (containsNode(overlay, node)) {
                 containing.add(overlay);
 
                 if (!innermost || innermost.contains(overlay)) {
@@ -41,7 +41,7 @@ const resolve = (target) => {
 };
 
 // `overlays` catches nodes that were removed from the DOM after they were resolved.
-const isIn = (resolved, container) => resolved.overlays.has(container) || resolved.nodes.some((node) => container.contains(node));
+const isIn = (resolved, container) => resolved.overlays.has(container) || resolved.nodes.some((node) => containsNode(container, node));
 
 // An overlay that was removed from the page without being unregistered must not keep a parent open.
 const prune = () => overlays.forEach((_, overlay) => !overlay.isConnected && overlays.delete(overlay));
@@ -50,7 +50,7 @@ const prune = () => overlays.forEach((_, overlay) => !overlay.isConnected && ove
 let bound = false;
 
 const onMouseDown = (event) => {
-    press = overlays.size ? { event, ...resolve(getTarget(event)) } : null;
+    press = overlays.size ? { event, ...resolve(getEventTarget(event)) } : null;
 };
 
 const OverlayRegistry = {
@@ -70,7 +70,7 @@ const OverlayRegistry = {
     isInside(event, container) {
         if (!event || !container) return false;
 
-        if (isIn(resolve(getTarget(event)), container)) return true;
+        if (isIn(resolve(getEventTarget(event)), container)) return true;
 
         // a keyboard click (detail 0) has no press of its own
         const pressed = press && (press.event === event || (event.type === 'click' && event.detail > 0));

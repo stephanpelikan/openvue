@@ -82,7 +82,7 @@
 import { cn } from '@openuxkit/utils';
 import { absolutePosition, addStyle, getOuterWidth, isTouchDevice, relativePosition } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, getActiveElement } from '@openvue/core/utils';
 import EyeIcon from '@openvue/icons/eye';
 import EyeSlashIcon from '@openvue/icons/eyeslash';
 import TimesIcon from '@openvue/icons/times';
@@ -308,7 +308,7 @@ export default {
             this.overlay = el;
         },
         onMaskToggle() {
-            const activeElement = document.activeElement;
+            const activeElement = getActiveElement(this.$el);
             const shouldRefocus = activeElement === this.$refs.maskButton || activeElement === this.$refs.unmaskButton;
 
             this.unmasked = !this.unmasked;
@@ -320,7 +320,7 @@ export default {
             }
         },
         onClearClick(event) {
-            const shouldRefocusInput = document.activeElement === this.$refs.clearButton;
+            const shouldRefocusInput = getActiveElement(this.$el) === this.$refs.clearButton;
 
             this.writeValue(null, {});
 

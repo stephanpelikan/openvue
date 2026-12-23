@@ -7,6 +7,7 @@
 <script>
 import { addClass, createElement, hasCSSAnimation, remove } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
+import { getActiveElement } from '@openvue/core/utils';
 import { blockBodyScroll, unblockBodyScroll } from 'openvue/utils';
 import BaseBlockUI from './BaseBlockUI.vue';
 
@@ -71,7 +72,7 @@ export default {
 
                 document.body.appendChild(this.mask);
                 blockBodyScroll();
-                document.activeElement.blur();
+                getActiveElement(this.$el)?.blur();
             } else {
                 this.mask = createElement('div', {
                     style: {

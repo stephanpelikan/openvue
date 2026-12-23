@@ -67,6 +67,7 @@
 import { cn } from '@openuxkit/utils';
 import { addClass, addStyle, focus, getOuterHeight, getOuterWidth, getViewport, setAttribute } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
+import { getActiveElement } from '@openvue/core/utils';
 import TimesIcon from '@openvue/icons/times';
 import WindowMaximizeIcon from '@openvue/icons/windowmaximize';
 import WindowMinimizeIcon from '@openvue/icons/windowminimize';
@@ -140,7 +141,7 @@ export default {
         },
         onEnter() {
             this.$emit('show');
-            this.target = document.activeElement;
+            this.target = getActiveElement(this.$el);
             this.enableDocumentSettings();
             this.bindGlobalListeners();
 

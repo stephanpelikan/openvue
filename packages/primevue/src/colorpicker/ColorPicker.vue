@@ -23,7 +23,7 @@
 <script>
 import { absolutePosition, addClass, isTouchDevice, relativePosition, removeClass } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, isEventInside } from '@openvue/core/utils';
 import OverlayEventBus from 'openvue/overlayeventbus';
 import Portal from 'openvue/portal';
 import BaseColorPicker from './BaseColorPicker.vue';
@@ -468,7 +468,7 @@ export default {
             event.preventDefault();
         },
         isInputClicked(event) {
-            return this.$refs.input && this.$refs.input.isSameNode(event.target);
+            return isEventInside(event, this.$refs.input);
         },
         bindDragListeners() {
             this.bindDocumentMouseMoveListener();
@@ -481,7 +481,7 @@ export default {
         bindOutsideClickListener() {
             if (!this.outsideClickListener) {
                 this.outsideClickListener = (event) => {
-                    if (this.overlayVisible && this.picker && !this.picker.contains(event.target) && !this.isInputClicked(event)) {
+                    if (this.overlayVisible && this.picker && !isEventInside(event, this.picker) && !this.isInputClicked(event)) {
                         this.overlayVisible = false;
                     }
                 };

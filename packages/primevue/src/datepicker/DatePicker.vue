@@ -573,7 +573,7 @@ import { cn } from '@openuxkit/utils';
 import { absolutePosition, addStyle, find, findSingle, getAttribute, getFocusableElements, getIndex, getOuterWidth, isTouchDevice, relativePosition, setAttribute } from '@openuxkit/utils/dom';
 import { isDate, isEmpty, isNotEmpty, localeComparator } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, getActiveElement, isEventInside } from '@openvue/core/utils';
 import CalendarIcon from '@openvue/icons/calendar';
 import ChevronDownIcon from '@openvue/icons/chevrondown';
 import ChevronLeftIcon from '@openvue/icons/chevronleft';
@@ -1189,10 +1189,11 @@ export default {
         },
         isOutsideClicked(event) {
             const composedPath = event.composedPath();
-            return !(this.$el.isSameNode(event.target) || this.isNavIconClicked(event) || composedPath.includes(this.$el) || composedPath.includes(this.overlay));
+
+            return !(this.isNavIconClicked(event) || composedPath.includes(this.$el) || composedPath.includes(this.overlay));
         },
         isNavIconClicked(event) {
-            return (this.previousButton && (this.previousButton.isSameNode(event.target) || this.previousButton.contains(event.target))) || (this.nextButton && (this.nextButton.isSameNode(event.target) || this.nextButton.contains(event.target)));
+            return isEventInside(event, this.previousButton) || isEventInside(event, this.nextButton);
         },
         alignOverlay() {
             if (this.overlay) {
@@ -2744,7 +2745,7 @@ export default {
             if (cell) {
                 cell.tabIndex = '0';
 
-                if (!this.preventFocus && this.overlay && !this.overlay.contains(document.activeElement)) {
+                if (!this.preventFocus && this.overlay && !this.overlay.contains(getActiveElement(this.overlay))) {
                     cell.focus();
                 }
 
@@ -2756,10 +2757,10 @@ export default {
             let focusableElements = getFocusableElements(this.overlay);
 
             if (focusableElements && focusableElements.length > 0) {
-                if (!document.activeElement) {
+                if (!getActiveElement(this.overlay)) {
                     focusableElements[0].focus();
                 } else {
-                    let focusedIndex = focusableElements.indexOf(document.activeElement);
+                    let focusedIndex = focusableElements.indexOf(getActiveElement(this.overlay));
 
                     if (event.shiftKey) {
                         if (focusedIndex === -1 || focusedIndex === 0) focusableElements[focusableElements.length - 1].focus();

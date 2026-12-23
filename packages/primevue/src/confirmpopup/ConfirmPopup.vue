@@ -61,7 +61,7 @@
 import { $dt } from '@openuxkit/styled';
 import { absolutePosition, addClass, focus, getOffset, isTouchDevice } from '@openuxkit/utils/dom';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { ConnectedOverlayScrollHandler, OverlayRegistry } from '@openvue/core/utils';
+import { ConnectedOverlayScrollHandler, OverlayRegistry, getActiveElement, isEventInside } from '@openvue/core/utils';
 import Button from 'openvue/button';
 import ConfirmationEventBus from 'openvue/confirmationeventbus';
 import FocusTrap from 'openvue/focustrap';
@@ -177,7 +177,7 @@ export default {
             this.autoFocusAccept = this.confirmation.defaultFocus === undefined || this.confirmation.defaultFocus === 'accept' ? true : false;
             this.autoFocusReject = this.confirmation.defaultFocus === 'reject' ? true : false;
 
-            this.target = this.target || document.activeElement;
+            this.target = this.target || getActiveElement(this.$el);
 
             this.bindOutsideClickListener();
             this.bindScrollListener();
@@ -225,7 +225,7 @@ export default {
         bindOutsideClickListener() {
             if (!this.outsideClickListener) {
                 this.outsideClickListener = (event) => {
-                    if (this.visible && this.container && !this.container.contains(event.target) && !this.isTargetClicked(event)) {
+                    if (this.visible && this.container && !isEventInside(event, this.container) && !this.isTargetClicked(event)) {
                         if (this.confirmation.onHide) {
                             this.confirmation.onHide();
                         }
@@ -286,7 +286,7 @@ export default {
             }
         },
         isTargetClicked(event) {
-            return this.target && (this.target === event.target || this.target.contains(event.target));
+            return isEventInside(event, this.target);
         },
         containerRef(el) {
             this.container = el;

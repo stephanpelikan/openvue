@@ -69,6 +69,7 @@
 <script>
 import { $dt } from '@openuxkit/styled';
 import { find, findSingle, focus } from '@openuxkit/utils/dom';
+import { isEventInside } from '@openvue/core/utils';
 import PlusIcon from '@openvue/icons/plus';
 import Button from 'openvue/button';
 import Ripple from 'openvue/ripple';
@@ -438,7 +439,7 @@ export default {
             }
         },
         isOutsideClicked(event) {
-            return this.container && !(this.container.isSameNode(event.target) || this.container.contains(event.target) || this.isItemClicked);
+            return this.container && !isEventInside(event, this.container) && !this.isItemClicked;
         },
         isItemVisible(item) {
             return typeof item.visible === 'function' ? item.visible() : item.visible !== false;

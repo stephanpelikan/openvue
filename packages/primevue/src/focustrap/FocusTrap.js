@@ -1,5 +1,6 @@
 import { createElement, focus, getFirstFocusableElement, getLastFocusableElement, isFocusableElement } from '@openuxkit/utils/dom';
 import { isNotEmpty } from '@openuxkit/utils/object';
+import { getActiveElement } from '@openvue/core/utils';
 import BaseFocusTrap from './BaseFocusTrap';
 
 const FocusTrap = BaseFocusTrap.extend('focustrap', {
@@ -33,7 +34,7 @@ const FocusTrap = BaseFocusTrap.extend('focustrap', {
 
             el.$_pfocustrap_mutationobserver = new MutationObserver((mutationList) => {
                 mutationList.forEach((mutation) => {
-                    if (mutation.type === 'childList' && !el.contains(document.activeElement)) {
+                    if (mutation.type === 'childList' && !el.contains(getActiveElement(el))) {
                         const findNextFocusableElement = (_el) => {
                             const focusableElement = isFocusableElement(_el)
                                 ? isFocusableElement(_el, this.getComputedSelector(el.$_pfocustrap_focusableselector))

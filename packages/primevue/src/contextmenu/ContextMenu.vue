@@ -38,7 +38,7 @@
 import { addStyle, findSingle, focus, getHiddenElementOuterHeight, getHiddenElementOuterWidth, getViewport, isTouchDevice } from '@openuxkit/utils/dom';
 import { findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from '@openuxkit/utils/object';
 import { ZIndex } from '@openuxkit/utils/zindex';
-import { SafeTriangle } from '@openvue/core/utils';
+import { SafeTriangle, isEventInside } from '@openvue/core/utils';
 import Portal from 'openvue/portal';
 import BaseContextMenu from './BaseContextMenu.vue';
 import ContextMenuSub from './ContextMenuSub.vue';
@@ -442,8 +442,8 @@ export default {
         bindOutsideClickListener() {
             if (!this.outsideClickListener) {
                 this.outsideClickListener = (event) => {
-                    const isOutsideContainer = this.container && !this.container.contains(event.target);
-                    const isOutsideTarget = this.visible ? !(this.target && (this.target === event.target || this.target.contains(event.target))) : true;
+                    const isOutsideContainer = this.container && !isEventInside(event, this.container);
+                    const isOutsideTarget = this.visible ? !isEventInside(event, this.target) : true;
 
                     if (isOutsideContainer && isOutsideTarget) {
                         this.hide();
