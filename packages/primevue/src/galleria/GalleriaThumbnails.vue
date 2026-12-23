@@ -443,7 +443,7 @@ export default {
                 this.thumbnailsStyle = document.createElement('style');
                 this.thumbnailsStyle.type = 'text/css';
                 setAttribute(this.thumbnailsStyle, 'nonce', this.$primevue?.config?.csp?.nonce);
-                document.body.appendChild(this.thumbnailsStyle);
+                (this.$primevue?.root || document.body).appendChild(this.thumbnailsStyle);
             }
 
             let innerHTML = `

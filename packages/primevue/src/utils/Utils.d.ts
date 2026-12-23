@@ -5,5 +5,5 @@
  * @module utils
  *
  */
-export declare function blockBodyScroll(): void;
+export declare function blockBodyScroll(options?: { root?: ShadowRoot; nonce?: string }): void;
 export declare function unblockBodyScroll(): void;

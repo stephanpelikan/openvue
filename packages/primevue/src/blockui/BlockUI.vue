@@ -71,7 +71,7 @@ export default {
                 });
 
                 (getShadowRoot(this.$el) || document.body).appendChild(this.mask);
-                blockBodyScroll();
+                blockBodyScroll(this.$styleOptions);
                 getActiveElement(this.$el)?.blur();
             } else {
                 this.mask = createElement('div', {

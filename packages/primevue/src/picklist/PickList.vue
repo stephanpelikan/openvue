@@ -555,7 +555,7 @@ export default {
                 this.styleElement = document.createElement('style');
                 this.styleElement.type = 'text/css';
                 setAttribute(this.styleElement, 'nonce', this.$primevue?.config?.csp?.nonce);
-                document.head.appendChild(this.styleElement);
+                (this.$primevue?.root || document.head).appendChild(this.styleElement);
 
                 let innerHTML = `
 @media screen and (max-width: ${this.breakpoint}) {
@@ -574,7 +574,7 @@ export default {
         },
         destroyStyle() {
             if (this.styleElement) {
-                document.head.removeChild(this.styleElement);
+                this.styleElement.remove();
                 this.styleElement = null;
             }
         },

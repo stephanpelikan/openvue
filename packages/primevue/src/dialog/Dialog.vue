@@ -225,12 +225,12 @@ export default {
             }
 
             if (!this.modal) {
-                this.maximized ? blockBodyScroll() : unblockBodyScroll();
+                this.maximized ? blockBodyScroll(this.$styleOptions) : unblockBodyScroll();
             }
         },
         enableDocumentSettings() {
             if (this.modal || (!this.modal && this.blockScroll) || (this.maximizable && this.maximized)) {
-                blockBodyScroll();
+                blockBodyScroll(this.$styleOptions);
             }
         },
         unbindDocumentState() {
@@ -281,7 +281,7 @@ export default {
                 this.styleElement = document.createElement('style');
                 this.styleElement.type = 'text/css';
                 setAttribute(this.styleElement, 'nonce', this.$primevue?.config?.csp?.nonce);
-                document.head.appendChild(this.styleElement);
+                (this.$primevue?.root || document.head).appendChild(this.styleElement);
 
                 let innerHTML = '';
 
@@ -300,7 +300,7 @@ export default {
         },
         destroyStyle() {
             if (this.styleElement) {
-                document.head.removeChild(this.styleElement);
+                this.styleElement.remove();
                 this.styleElement = null;
             }
         },

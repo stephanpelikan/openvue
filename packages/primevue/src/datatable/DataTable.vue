@@ -2126,11 +2126,11 @@ export default {
             this.styleElement = document.createElement('style');
             this.styleElement.type = 'text/css';
             setAttribute(this.styleElement, 'nonce', this.$primevue?.config?.csp?.nonce);
-            document.head.appendChild(this.styleElement);
+            (this.$primevue?.root || document.head).appendChild(this.styleElement);
         },
         destroyStyleElement() {
             if (this.styleElement) {
-                document.head.removeChild(this.styleElement);
+                this.styleElement.remove();
                 this.styleElement = null;
             }
         },

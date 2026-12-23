@@ -1,5 +1,5 @@
 <script>
-import { Theme, ThemeService } from '@openuxkit/styled';
+import { ThemeService } from '@openuxkit/styled';
 import { findSingle, isElement } from '@openuxkit/utils/dom';
 import { getKeyValue, isArray, isFunction, isNotEmpty, isString, resolve, toFlatCase } from '@openuxkit/utils/object';
 import Base from '@openvue/core/base';
@@ -126,11 +126,11 @@ export default {
         },
         _load() {
             // @todo
-            if (!Base.isStyleNameLoaded('base')) {
+            if (!Base.isStyleNameLoaded('base', this.$styleOptions.root)) {
                 BaseStyle.loadCSS(this.$styleOptions);
                 this._loadGlobalStyles();
 
-                Base.setLoadedStyleName('base');
+                Base.setLoadedStyleName('base', this.$styleOptions.root);
             }
 
             this._loadThemeStyles();
@@ -140,11 +140,11 @@ export default {
             this._themeChangeListener(this._load);
         },
         _loadCoreStyles() {
-            if (!Base.isStyleNameLoaded(this.$style?.name) && this.$style?.name) {
+            if (!Base.isStyleNameLoaded(this.$style?.name, this.$styleOptions.root) && this.$style?.name) {
                 BaseComponentStyle.loadCSS(this.$styleOptions);
                 this.$options.style && this.$style.loadCSS(this.$styleOptions);
 
-                Base.setLoadedStyleName(this.$style.name);
+                Base.setLoadedStyleName(this.$style.name, this.$styleOptions.root);
             }
         },
         _loadGlobalStyles() {
@@ -166,7 +166,7 @@ export default {
             if (this.isUnstyled || this.$theme === 'none') return;
 
             // common
-            if (!Theme.isStyleNameLoaded('common')) {
+            if (!Base.isThemeStyleNameLoaded('common', this.$styleOptions.root)) {
                 const { primitive, semantic, global, style } = this.$style?.getCommonTheme?.() || {};
 
                 BaseStyle.load(primitive?.css, { name: 'primitive-variables', ...this.$styleOptions });
@@ -174,26 +174,26 @@ export default {
                 BaseStyle.load(global?.css, { name: 'global-variables', ...this.$styleOptions });
                 BaseStyle.loadStyle({ name: 'global-style', ...this.$styleOptions }, style);
 
-                Theme.setLoadedStyleName('common');
+                Base.setLoadedThemeStyleName('common', this.$styleOptions.root);
             }
 
             // component
-            if (!Theme.isStyleNameLoaded(this.$style?.name) && this.$style?.name) {
+            if (!Base.isThemeStyleNameLoaded(this.$style?.name, this.$styleOptions.root) && this.$style?.name) {
                 const { css, style } = this.$style?.getComponentTheme?.() || {};
 
                 this.$style?.load(css, { name: `${this.$style.name}-variables`, ...this.$styleOptions });
                 this.$style?.loadStyle({ name: `${this.$style.name}-style`, ...this.$styleOptions }, style);
 
-                Theme.setLoadedStyleName(this.$style.name);
+                Base.setLoadedThemeStyleName(this.$style.name, this.$styleOptions.root);
             }
 
             // layer order
-            if (!Theme.isStyleNameLoaded('layer-order')) {
+            if (!Base.isThemeStyleNameLoaded('layer-order', this.$styleOptions.root)) {
                 const layerOrder = this.$style?.getLayerOrderThemeCSS?.();
 
                 BaseStyle.load(layerOrder, { name: 'layer-order', first: true, ...this.$styleOptions });
 
-                Theme.setLoadedStyleName('layer-order');
+                Base.setLoadedThemeStyleName('layer-order', this.$styleOptions.root);
             }
         },
         _loadScopedThemeStyles(preset) {
@@ -351,7 +351,7 @@ export default {
             return { classes: undefined, inlineStyles: undefined, load: () => {}, loadCSS: () => {}, loadStyle: () => {}, ...(this._getHostInstance(this) || {}).$style, ...this.$options.style };
         },
         $styleOptions() {
-            return { nonce: this.$primevueConfig?.csp?.nonce };
+            return { nonce: this.$primevueConfig?.csp?.nonce, root: this.$primevue?.root };
         },
         $primevueConfig() {
             return this.$primevue?.config;

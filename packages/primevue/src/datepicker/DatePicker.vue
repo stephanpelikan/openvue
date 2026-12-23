@@ -2946,7 +2946,7 @@ export default {
                     this.responsiveStyleElement = document.createElement('style');
                     this.responsiveStyleElement.type = 'text/css';
                     setAttribute(this.responsiveStyleElement, 'nonce', this.$primevue?.config?.csp?.nonce);
-                    document.body.appendChild(this.responsiveStyleElement);
+                    (this.$primevue?.root || document.body).appendChild(this.responsiveStyleElement);
                 }
 
                 let innerHTML = '';

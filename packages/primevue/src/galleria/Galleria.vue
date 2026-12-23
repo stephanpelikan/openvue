@@ -58,7 +58,7 @@ export default {
         onEnter(el) {
             this.target = getActiveElement(this.$el);
             this.mask.style.zIndex = String(parseInt(el.style.zIndex, 10) - 1);
-            blockBodyScroll();
+            blockBodyScroll(this.$styleOptions);
             this.focus();
             this.bindGlobalListeners();
         },

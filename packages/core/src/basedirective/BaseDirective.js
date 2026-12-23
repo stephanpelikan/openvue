@@ -1,4 +1,4 @@
-import { Theme, ThemeService } from '@openuxkit/styled';
+import { ThemeService } from '@openuxkit/styled';
 import { getKeyValue, isArray, isEmpty, isFunction, isObject, isString, resolve, toCapitalCase, toFlatCase } from '@openuxkit/utils/object';
 import { uuid } from '@openuxkit/utils/uuid';
 import Base from '@openvue/core/base';
@@ -8,7 +8,8 @@ import { mergeProps } from 'vue';
 
 const BaseDirective = {
     _getMeta: (...args) => [isObject(args[0]) ? undefined : args[0], resolve(isObject(args[0]) ? args[0] : args[1])],
-    _getConfig: (binding, vnode) => (binding?.instance?.$primevue || vnode?.ctx?.appContext?.config?.globalProperties?.$primevue)?.config,
+    _getPrimeVue: (binding, vnode) => binding?.instance?.$primevue || vnode?.ctx?.appContext?.config?.globalProperties?.$primevue,
+    _getConfig: (binding, vnode) => BaseDirective._getPrimeVue(binding, vnode)?.config,
     _getOptionValue: getKeyValue,
     _getPTValue: (instance = {}, obj = {}, key = '', params = {}, searchInDefaultPT = true) => {
         const getValue = (...args) => {
@@ -69,8 +70,8 @@ const BaseDirective = {
         return BaseDirective._usePT(instance, defaultPT, callback, key, params);
     },
     _loadStyles: (instance = {}, binding, vnode) => {
-        const config = BaseDirective._getConfig(binding, vnode);
-        const useStyleOptions = { nonce: config?.csp?.nonce };
+        const { config, root } = BaseDirective._getPrimeVue(binding, vnode) || {};
+        const useStyleOptions = { nonce: config?.csp?.nonce, root };
 
         BaseDirective._loadCoreStyles(instance, useStyleOptions);
         BaseDirective._loadThemeStyles(instance, useStyleOptions);
@@ -83,18 +84,18 @@ const BaseDirective = {
         BaseDirective._themeChangeListener(instance.$loadStyles);
     },
     _loadCoreStyles(instance = {}, useStyleOptions) {
-        if (!Base.isStyleNameLoaded(instance.$style?.name) && instance.$style?.name) {
+        if (!Base.isStyleNameLoaded(instance.$style?.name, useStyleOptions?.root) && instance.$style?.name) {
             BaseStyle.loadCSS(useStyleOptions);
             instance.$style?.loadCSS(useStyleOptions);
 
-            Base.setLoadedStyleName(instance.$style.name);
+            Base.setLoadedStyleName(instance.$style.name, useStyleOptions?.root);
         }
     },
     _loadThemeStyles: (instance = {}, useStyleOptions) => {
         if (instance?.isUnstyled() || instance?.theme?.() === 'none') return;
 
         // common
-        if (!Theme.isStyleNameLoaded('common')) {
+        if (!Base.isThemeStyleNameLoaded('common', useStyleOptions?.root)) {
             const { primitive, semantic, global, style } = instance.$style?.getCommonTheme?.() || {};
 
             BaseStyle.load(primitive?.css, { name: 'primitive-variables', ...useStyleOptions });
@@ -102,26 +103,26 @@ const BaseDirective = {
             BaseStyle.load(global?.css, { name: 'global-variables', ...useStyleOptions });
             BaseStyle.loadStyle({ name: 'global-style', ...useStyleOptions }, style);
 
-            Theme.setLoadedStyleName('common');
+            Base.setLoadedThemeStyleName('common', useStyleOptions?.root);
         }
 
         // directive
-        if (!Theme.isStyleNameLoaded(instance.$style?.name) && instance.$style?.name) {
+        if (!Base.isThemeStyleNameLoaded(instance.$style?.name, useStyleOptions?.root) && instance.$style?.name) {
             const { css, style } = instance.$style?.getDirectiveTheme?.() || {};
 
             instance.$style?.load(css, { name: `${instance.$style.name}-variables`, ...useStyleOptions });
             instance.$style?.loadStyle({ name: `${instance.$style.name}-style`, ...useStyleOptions }, style);
 
-            Theme.setLoadedStyleName(instance.$style.name);
+            Base.setLoadedThemeStyleName(instance.$style.name, useStyleOptions?.root);
         }
 
         // layer order
-        if (!Theme.isStyleNameLoaded('layer-order')) {
+        if (!Base.isThemeStyleNameLoaded('layer-order', useStyleOptions?.root)) {
             const layerOrder = instance.$style?.getLayerOrderThemeCSS?.();
 
             BaseStyle.load(layerOrder, { name: 'layer-order', first: true, ...useStyleOptions });
 
-            Theme.setLoadedStyleName('layer-order');
+            Base.setLoadedThemeStyleName('layer-order', useStyleOptions?.root);
         }
     },
     _loadScopedThemeStyles(instance = {}, useStyleOptions) {

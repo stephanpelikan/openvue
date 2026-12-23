@@ -157,7 +157,7 @@ export default {
             }
 
             if (this.blockScroll) {
-                blockBodyScroll();
+                blockBodyScroll(this.$styleOptions);
             }
         },
         disableDocumentSettings() {

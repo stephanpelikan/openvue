@@ -101,7 +101,7 @@ export default {
         },
         onImageClick() {
             if (this.preview) {
-                blockBodyScroll();
+                blockBodyScroll(this.$styleOptions);
                 this.maskVisible = true;
                 setTimeout(() => {
                     this.previewVisible = true;

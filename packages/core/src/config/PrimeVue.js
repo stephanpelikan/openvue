@@ -1,8 +1,11 @@
 import { Theme, ThemeService } from '@openuxkit/styled';
 import { mergeKeys } from '@openuxkit/utils';
+import { isClient } from '@openuxkit/utils/dom';
 import { FilterMatchMode } from '@openvue/core/api';
+import Base from '@openvue/core/base';
 import BaseStyle from '@openvue/core/base/style';
 import PrimeVueService from '@openvue/core/service';
+import { getShadowRoot } from '@openvue/core/utils';
 import { inject, reactive, ref, watch } from 'vue';
 
 export const defaultOptions = {
@@ -169,54 +172,97 @@ export function usePrimeVue() {
 
 export function setup(app, options) {
     const PrimeVue = {
-        config: reactive(options)
+        config: reactive(options),
+        root: undefined // the shadow root the app is mounted in, undefined in the light DOM
     };
 
     app.config.globalProperties.$primevue = PrimeVue;
     app.provide(PrimeVueSymbol, PrimeVue);
 
-    clearConfig();
+    // Apps are never unmounted on the server. In the browser other apps on the page must keep working.
+    isClient() ? clearConfig(app) : clearConfig();
     setupConfig(app, PrimeVue);
 
     return PrimeVue;
 }
 
-let stopWatchers = [];
+const cleanups = new Map(); // app -> functions that stop its listeners and watchers
 
-export function clearConfig() {
-    ThemeService.clear();
+/**
+ * Stops the listeners and watchers of the app, or of all apps without an argument.
+ */
+export function clearConfig(app) {
+    if (!app) {
+        ThemeService.clear();
+        [...cleanups.keys()].forEach(clearConfig);
 
-    stopWatchers.forEach((fn) => fn?.());
-    stopWatchers = [];
+        return;
+    }
+
+    cleanups.get(app)?.forEach((fn) => fn());
+    cleanups.delete(app);
 }
 
 export function setupConfig(app, PrimeVue) {
     const isThemeChanged = ref(false);
+    let isInitialized = false;
+    let isRootKnown = !isClient();
 
     /*** Methods and Services ***/
     const loadCommonTheme = () => {
-        if (PrimeVue.config?.theme === 'none') return;
+        if (!isRootKnown || PrimeVue.config?.theme === 'none') return;
 
         // common
-        if (!Theme.isStyleNameLoaded('common')) {
+        if (!Base.isThemeStyleNameLoaded('common', PrimeVue.root)) {
             const { primitive, semantic, global, style } = BaseStyle.getCommonTheme?.() || {};
-            const styleOptions = { nonce: PrimeVue.config?.csp?.nonce };
+            const styleOptions = { nonce: PrimeVue.config?.csp?.nonce, root: PrimeVue.root };
 
             BaseStyle.load(primitive?.css, { name: 'primitive-variables', ...styleOptions });
             BaseStyle.load(semantic?.css, { name: 'semantic-variables', ...styleOptions });
             BaseStyle.load(global?.css, { name: 'global-variables', ...styleOptions });
             BaseStyle.loadStyle({ name: 'global-style', ...styleOptions }, style);
 
-            Theme.setLoadedStyleName('common');
+            Base.setLoadedThemeStyleName('common', PrimeVue.root);
         }
     };
 
-    ThemeService.on('theme:change', function (newTheme) {
+    const onRootKnown = () => {
+        if (isRootKnown) return;
+
+        isRootKnown = true;
+        !PrimeVue.config.unstyled && loadCommonTheme();
+    };
+
+    const onThemeChange = (newTheme) => {
         if (!isThemeChanged.value) {
             app.config.globalProperties.$primevue.config.theme = newTheme;
             isThemeChanged.value = true;
         }
-    });
+    };
+
+    ThemeService.on('theme:change', onThemeChange);
+
+    /*
+     * Plugins are installed before the app is mounted, so the root is not known yet. `defineCustomElement` mounts right
+     * after `configureApp`. An app that is mounted later gets its styles in the document without waiting for it.
+     */
+    if (!isRootKnown) {
+        const { mount, unmount } = app;
+
+        app.mount = (container, ...args) => {
+            PrimeVue.root = getShadowRoot(typeof container === 'string' ? document.querySelector(container) : container);
+            onRootKnown();
+
+            return mount.call(app, container, ...args);
+        };
+
+        app.unmount = (...args) => {
+            unmount.apply(app, args);
+            clearConfig(app);
+        };
+
+        queueMicrotask(onRootKnown);
+    }
 
     /*** Watchers ***/
     const stopConfigWatcher = watch(
@@ -238,7 +284,9 @@ export function setupConfig(app, PrimeVue) {
     const stopThemeWatcher = watch(
         () => PrimeVue.config.theme,
         (newValue, oldValue) => {
-            if (!isThemeChanged.value) {
+            if (!isInitialized) {
+                Theme.update({ theme: newValue }); // does not notify other apps
+            } else if (!isThemeChanged.value) {
                 Theme.setTheme(newValue);
             }
 
@@ -264,10 +312,8 @@ export function setupConfig(app, PrimeVue) {
         { immediate: true, deep: true }
     );
 
-    stopWatchers.push(stopConfigWatcher);
-    stopWatchers.push(stopRippleWatcher);
-    stopWatchers.push(stopThemeWatcher);
-    stopWatchers.push(stopUnstyledWatcher);
+    isInitialized = true;
+    cleanups.set(app, [stopConfigWatcher, stopRippleWatcher, stopThemeWatcher, stopUnstyledWatcher, () => ThemeService.off('theme:change', onThemeChange)]);
 }
 
 export default {

@@ -563,7 +563,7 @@ export default {
                 this.carouselStyle = document.createElement('style');
                 this.carouselStyle.type = 'text/css';
                 setAttribute(this.carouselStyle, 'nonce', this.$primevue?.config?.csp?.nonce);
-                document.body.appendChild(this.carouselStyle);
+                (this.$primevue?.root || document.body).appendChild(this.carouselStyle);
             }
 
             let innerHTML = `

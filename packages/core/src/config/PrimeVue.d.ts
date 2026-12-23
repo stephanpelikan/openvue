@@ -156,6 +156,10 @@ export interface PrimeVueLocaleOptions {
 
 export declare function usePrimeVue(): {
     config: PrimeVueConfiguration;
+    /**
+     * The shadow root the app is mounted in, undefined in the light DOM.
+     */
+    readonly root?: ShadowRoot;
 };
 
 declare const plugin: Plugin;
@@ -165,6 +169,7 @@ declare module 'vue' {
     interface ComponentCustomProperties {
         $primevue: {
             config: PrimeVueConfiguration;
+            readonly root?: ShadowRoot;
         };
     }
 }

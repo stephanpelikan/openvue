@@ -1,5 +1,9 @@
 export interface StyleOptions {
     document?: HTMLElement;
+    /**
+     * Shadow root to add the style to instead of the document head.
+     */
+    root?: ShadowRoot;
     immediate?: boolean;
     manual?: boolean;
     name?: string;
